@@ -470,11 +470,11 @@ static void fd_mem_free(void *w_, void* user_data) {
         file_dialog->parent->func.dialog_callback(file_dialog->parent,NULL);
     fp_free(file_dialog->fp);
     free(file_dialog->fp);
-    for (int i = 0; i<sizeof(file_dialog->xdg_user_dirs);i++) {
+    for (int i = 0; i<file_dialog->xdg_dir_counter;i++) {
         free(file_dialog->xdg_user_dirs[i]);
     }
     free(file_dialog->xdg_user_dirs);
-    for (int i = 0; i<sizeof(file_dialog->xdg_user_dirs_path);i++) {
+    for (int i = 0; i<file_dialog->xdg_dir_counter;i++) {
         free(file_dialog->xdg_user_dirs_path[i]);
     }
     free(file_dialog->xdg_user_dirs_path);
