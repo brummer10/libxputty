@@ -351,6 +351,7 @@ void _draw_combobox_menu_slider(void *w_, void* user_data) {
     float slidersize = 1.0;
     if (comboboxlist->list_size > show_items)
         slidersize = (float)((float)show_items/(float)comboboxlist->list_size);
+    else return;
     float sliderstate = adj_get_state(w->adj);
     use_frame_color_scheme(w, PRELIGHT_);
     cairo_rectangle(w->crb, 0,0,width,height);
@@ -448,10 +449,11 @@ void _configure_combobox_menu(Widget_t *parent, Widget_t *menu, int elem, bool a
 
     int posx = (comboboxlist->pop_pos) ? item_width - 20 : 0;
     int screen_height = os_get_screen_height(parent);
+    int slider_width = is_not_scrolable ? 1 : 15;
     if (y1+(height*elem) > screen_height) y1 = y1-((height*elem)+parent->height);
     os_resize_window (menu->app->dpy, menu, item_width, height*elem);
     os_resize_window (view_port->app->dpy, view_port, item_width, height*elem);
-    os_move_window(menu->app->dpy,slider,item_width-15, 0);
-    os_resize_window(menu->app->dpy,slider,15,height*elem);
+    os_move_window(menu->app->dpy,slider,item_width-slider_width, 0);
+    os_resize_window(menu->app->dpy,slider,slider_width,height*elem);
     os_move_window(menu->app->dpy,menu,x1 - posx, y1);   
 }
