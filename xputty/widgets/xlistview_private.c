@@ -111,7 +111,8 @@ void _draw_list(void *w_, void* user_data) {
         }
         char label[124];
         memset(label, '\0', sizeof(char)*124);
-        const char *ulabel = utf8_from_locale(basename(filelist->list_names[i]));
+        const char *ulabel = utf8_from_locale(filelist->check_file ? 
+            basename(filelist->list_names[i]) : filelist->list_names[i]);
         cairo_text_extents(w->crb, ulabel, &extents);
         if (extents.width > (float)width-20) {
             int slen = strlen(ulabel);
@@ -211,7 +212,8 @@ void _update_list_view(void *w_) {
 
         char label[124];
         memset(label, '\0', sizeof(char)*124);
-        const char *ulabel = utf8_from_locale(basename(filelist->list_names[i]));
+        const char *ulabel = utf8_from_locale(filelist->check_file ? 
+            basename(filelist->list_names[i]) : filelist->list_names[i]);
         cairo_text_extents(w->crb, ulabel, &extents);
         if (extents.width > (float)width-20) {
             int slen = strlen(ulabel);

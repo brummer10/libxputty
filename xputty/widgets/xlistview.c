@@ -52,6 +52,7 @@ Widget_t* create_listview_viewport(Widget_t *parent, int elem, int width, int he
     filelist->tooltip_text = NULL;
     filelist->show_items = elem;
     filelist->check_dir = 0;
+    filelist->check_file = 1;
     filelist->item_height = 25 * parent->app->hdpi;
     filelist->scale = 1.0;
     wid->flags |= HAS_MEM;
@@ -139,6 +140,12 @@ void listview_set_check_dir(Widget_t *listview, int set) {
     Widget_t* view_port =  listview->childlist->childs[0];
     ViewList_t *filelist = (ViewList_t*)view_port->parent_struct;
     filelist->check_dir = set;
+}
+
+void listview_set_check_file(Widget_t *listview, int set) {
+    Widget_t* view_port =  listview->childlist->childs[0];
+    ViewList_t *filelist = (ViewList_t*)view_port->parent_struct;
+    filelist->check_file = set;
 }
 
 void listview_set_scale_factor(Widget_t *listview, float set) {

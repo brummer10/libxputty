@@ -53,6 +53,7 @@ typedef struct {
     int item_height;
     int list_size;
     int check_dir;
+    int check_file;
     float scale;
     char pad[4];
 } ViewList_t;
@@ -125,6 +126,14 @@ void listview_set_list(Widget_t *listview, char **list, int list_size);
  */
 
 void listview_set_check_dir(Widget_t *listview, int set);
+
+/**
+ * @brief listview_set_check_file - set optional check if list item is a file
+ * @param *listview               - pointer to the Widget_t listview which should show the list
+ * @param set                     - 0 = no check; 1 = check (default)
+ */
+
+void listview_set_check_file(Widget_t *listview, int set);
 
 /**
  * @brief listview_set_scale_factor - set optional scale factor for list item
